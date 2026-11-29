@@ -1,0 +1,82 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "win-gl",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win-gl",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ERHI_WITH_GL": "ON",
+        "ERHI_WITH_VULKAN": "OFF",
+        "ERHI_SLANGC": "T:/Programing/slang-2026.22.1/bin/slangc.exe",
+        "ERHI_SPIRV_CROSS": "T:/Programing/spirv-cross-1.3.296/bin/spirv-cross.exe",
+        "CMAKE_TLS_CAINFO": "T:/UsefullPrograms/Git/mingw64/etc/ssl/certs/ca-bundle.crt"
+      }
+    },
+    {
+      "name": "win-vulkan",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/win-vulkan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ERHI_WITH_GL": "OFF",
+        "ERHI_WITH_VULKAN": "ON",
+        "ERHI_SLANGC": "T:/Programing/slang-2026.22.1/bin/slangc.exe",
+        "ERHI_SPIRV_CROSS": "T:/Programing/spirv-cross-1.3.296/bin/spirv-cross.exe",
+        "CMAKE_TLS_CAINFO": "T:/UsefullPrograms/Git/mingw64/etc/ssl/certs/ca-bundle.crt"
+      }
+    },
+    {
+      "name": "web",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/web",
+      "toolchainFile": "T:/Programing/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+      "environment": {
+        "EMSDK": "T:/Programing/emsdk",
+        "PATH": "T:/Programing/emsdk;T:/Programing/emsdk/upstream/emscripten;$penv{PATH}"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ERHI_WITH_GL": "ON",
+        "ERHI_WITH_VULKAN": "OFF",
+        "ERHI_SLANGC": "T:/Programing/slang-2026.22.1/bin/slangc.exe",
+        "ERHI_SPIRV_CROSS": "T:/Programing/spirv-cross-1.3.296/bin/spirv-cross.exe"
+      }
+    },
+    {
+      "name": "android",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/android",
+      "toolchainFile": "C:/Users/User/AppData/Local/Android/Sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ANDROID_ABI": "arm64-v8a",
+        "ANDROID_PLATFORM": "android-26",
+        "ERHI_WITH_GL": "ON",
+        "ERHI_WITH_VULKAN": "ON",
+        "ERHI_SLANGC": "T:/Programing/slang-2026.22.1/bin/slangc.exe",
+        "ERHI_SPIRV_CROSS": "T:/Programing/spirv-cross-1.3.296/bin/spirv-cross.exe",
+        "CMAKE_TLS_CAINFO": "T:/UsefullPrograms/Git/mingw64/etc/ssl/certs/ca-bundle.crt"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "win-gl",
+      "configurePreset": "win-gl"
+    },
+    {
+      "name": "win-vulkan",
+      "configurePreset": "win-vulkan"
+    },
+    {
+      "name": "web",
+      "configurePreset": "web"
+    },
+    {
+      "name": "android",
+      "configurePreset": "android"
+    }
+  ]
+}

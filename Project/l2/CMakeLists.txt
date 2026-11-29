@@ -1,0 +1,20 @@
+erhi_module(L2
+    SOURCES
+        src/Device.cpp
+        src/Features.cpp
+        src/CommandStream.cpp
+        src/Instance.cpp
+        src/Lists.cpp
+        src/Module.cpp
+        src/Objects.cpp
+        src/Pipeline.cpp
+        src/Readback.cpp
+        src/Strings.cpp
+        src/Texture.cpp
+        src/Types.cpp
+        src/Version.cpp
+)
+target_compile_definitions(ERHI_L2 PRIVATE
+    ERHI_VERSION_MAJOR=${PROJECT_VERSION_MAJOR}
+    ERHI_VERSION_MINOR=${PROJECT_VERSION_MINOR}
+    ERHI_VERSION_PATCH=${PROJECT_VERSION_PATCH})

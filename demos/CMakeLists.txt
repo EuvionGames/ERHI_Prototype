@@ -1,0 +1,35 @@
+include(FetchContent)
+FetchContent_Declare(SDL3
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+    GIT_TAG release-3.2.10
+    GIT_SHALLOW TRUE)
+set(SDL_SHARED OFF CACHE BOOL "" FORCE)
+set(SDL_STATIC ON CACHE BOOL "" FORCE)
+set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
+set(SDL_INSTALL OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(SDL3)
+
+add_library(erhi_demo_common STATIC common/DemoApp.cpp)
+target_include_directories(erhi_demo_common PUBLIC common)
+target_link_libraries(erhi_demo_common PUBLIC SDL3::SDL3-static ERHI::L2)
+foreach(m GL Vulkan)
+    if(TARGET ERHI_${m})
+        target_link_libraries(erhi_demo_common PUBLIC ERHI::${m})
+        string(TOUPPER ${m} M)
+        target_compile_definitions(erhi_demo_common PUBLIC ERHI_HAS_${M}=1)
+    endif()
+endforeach()
+
+function(erhi_demo name)
+    if(ANDROID)
+        add_library(${name} SHARED ${ARGN})
+    else()
+        add_executable(${name} ${ARGN})
+    endif()
+    target_link_libraries(${name} PRIVATE erhi_demo_common)
+    if(EMSCRIPTEN)
+        set_target_properties(${name} PROPERTIES SUFFIX ".html")
+    endif()
+endfunction()
+
+add_subdirectory(cube)
